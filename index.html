@@ -1,226 +1,241 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billings Limpa, Comunidade Forte</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-<title>Billings Limpa, Comunidade Forte</title>
+    body {
+      background: #eef5f0;
+      color: #2c3e50;
+      line-height: 1.6;
+    }
 
-<style>
+    /* Cabeçalho com fundo de represa preservada + camada escura para leitura */
+    header {
+      background: 
+        linear-gradient(rgba(16, 56, 36, 0.72), rgba(24, 90, 55, 0.78)),
+        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+    }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family: Arial, sans-serif;
-}
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
 
-body{
-background:#f4f7f5;
-color:#333;
-line-height:1.6;
-}
+    header p {
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
-header{
-background:linear-gradient(135deg,#2e7d32,#4caf50);
-color:white;
-text-align:center;
-padding:60px 20px;
-}
+    section {
+      max-width: 960px;
+      margin: 24px auto;
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
 
-header h1{
-font-size:2.5rem;
-margin-bottom:10px;
-}
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 14px;
+      font-size: 1.4rem;
+    }
 
-header p{
-font-size:1.1rem;
-}
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+    }
 
-section{
-max-width:1000px;
-margin:30px auto;
-background:white;
-padding:25px;
-border-radius:15px;
-box-shadow:0 2px 10px rgba(0,0,0,0.08);
-}
+    .card {
+      background: #e8f5e9;
+      padding: 18px;
+      border-radius: 10px;
+      border-left: 4px solid #2e7d32;
+    }
 
-h2{
-color:#2e7d32;
-margin-bottom:15px;
-}
+    .card h3 {
+      margin-bottom: 8px;
+      color: #1b5e20;
+      font-size: 1.1rem;
+    }
 
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:15px;
-}
+    .lista-descarte {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
 
-.card{
-background:#e8f5e9;
-padding:20px;
-border-radius:10px;
-}
+    .lista-descarte li {
+      background: #f8fbf9;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #dcedc8;
+    }
 
-ul{
-padding-left:20px;
-}
+    .alerta-verao {
+      background: #fff8e1;
+      border-left: 4px solid #f57c00;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
 
-.quiz button{
-margin:5px;
-padding:10px 15px;
-border:none;
-border-radius:5px;
-background:#2e7d32;
-color:white;
-cursor:pointer;
-}
+    .quiz-item {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
 
-.quiz button:hover{
-background:#1b5e20;
-}
+    .quiz button {
+      margin: 6px 6px 0 0;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #2e7d32;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-footer{
-background:#1b5e20;
-color:white;
-text-align:center;
-padding:20px;
-margin-top:30px;
-}
+    .quiz button:hover {
+      background: #1b5e20;
+    }
 
-.ods{
-display:flex;
-gap:15px;
-flex-wrap:wrap;
-margin-top:15px;
-}
+    .ods {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
 
-.ods span{
-background:#2e7d32;
-padding:10px;
-border-radius:6px;
-color:white;
-}
+    .ods span {
+      background: #2e7d32;
+      padding: 10px 14px;
+      border-radius: 6px;
+      color: white;
+      font-size: 0.95rem;
+    }
 
-</style>
+    footer {
+      background: #1b5e20;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 50px 16px;
+      }
+      header h1 {
+        font-size: 1.75rem;
+      }
+      section {
+        margin: 16px 12px;
+        padding: 18px;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-<h1>🌎 Billings Limpa, Comunidade Forte</h1>
+  <header>
+    <h1>🌊 Billings Limpa, Comunidade Forte</h1>
+    <p>
+      Projeto de Extensão da UFBRA voltado à conscientização ambiental,
+      descarte correto de resíduos e preservação da Represa Billings no Parque Ideal.
+    </p>
+  </header>
 
-<p>
-Projeto de Extensão da UFBRA voltado à conscientização ambiental,
-descarte correto de resíduos e preservação da Represa Billings.
-</p>
+  <section>
+    <h2>Sobre o Projeto</h2>
+    <p>
+      A comunidade do Parque Ideal enfrenta desafios com o descarte irregular de resíduos
+      próximo à Represa Billings. O acúmulo de lixo polui a água, provoca mau cheiro nos
+      dias quentes e prejudica diretamente a qualidade de vida dos moradores e o trabalho
+      dos pescadores locais.
+    </p>
+  </section>
 
-</header>
+  <section>
+    <h2>Principais Problemas Identificados</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>🗑️ Descarte Irregular</h3>
+        <p>Lixo acumulado em ruas, terrenos e áreas próximas à represa, agravando o mau cheiro no verão.</p>
+      </div>
+      <div class="card">
+        <h3>🎣 Impacto na Pesca</h3>
+        <p>Prejuízos à renda e à alimentação de quem depende da pesca artesanal na Billings.</p>
+      </div>
+      <div class="card">
+        <h3>📢 Falta de Informação</h3>
+        <p>Necessidade de orientações práticas e acessíveis sobre separação e pontos de coleta.</p>
+      </div>
+    </div>
+  </section>
 
-<section>
+  <section>
+    <h2>Como Descartar os Resíduos de Forma Correta</h2>
+    <ul class="lista-descarte">
+      <li><strong>♻️ Recicláveis (lixo seco):</strong> Papel, papelão, garrafas PET, plásticos, latas e vidros (bem embalados). Lave rapidamente as embalagens para evitar mau cheiro e insetos.</li>
+      <li><strong>🍎 Orgânicos (lixo úmido):</strong> Restos de alimentos, cascas de frutas e borra de café. Coloque em sacos bem fechados e coloque na calçada apenas perto do horário da coleta.</li>
+      <li><strong>🛢️ Óleo de cozinha usado:</strong> Nunca jogue na pia ou no chão! Guarde em uma garrafa PET fechada e entregue em pontos de coleta ou Ecopontos.</li>
+      <li><strong>🛋️ Móveis, entulho e eletrônicos:</strong> Não deixe nas esquinas ou perto da represa. Leve gratuitamente ao <strong>Ecoponto</strong> mais próximo em São Bernardo do Campo.</li>
+      <li><strong>🧻 Rejeitos:</strong> Papel higiênico, fraldas e esponjas usadas vão no lixo comum, bem ensacados.</li>
+    </ul>
 
-<h2>Sobre o Projeto</h2>
+    <div class="alerta-verao">
+      <strong>☀️ Atenção no verão:</strong> O calor acelera a decomposição do lixo orgânico e aumenta o mau cheiro na região da represa. Manter os sacos bem fechados e respeitar os dias da coleta evita o odor e protege a água.
+    </div>
+  </section>
 
-<p>
-A comunidade do Parque Ideal enfrenta problemas relacionados ao descarte irregular de resíduos
-próximo à Represa Billings. Essa situação impacta o meio ambiente, a qualidade de vida dos moradores
-e a atividade dos pescadores locais.
-</p>
+  <section class="quiz">
+    <h2>Teste Rápido: Você Sabe Descartar?</h2>
+    
+    <div class="quiz-item">
+      <p><strong>1. Garrafa PET pode ser reciclada?</strong></p>
+      <button onclick="alert('✅ Correto! A garrafa PET é reciclável e não deve ir para a represa.')">Sim</button>
+      <button onclick="alert('❌ Incorreto. A garrafa PET pode ser reciclada no lixo seco.')">Não</button>
+    </div>
 
-</section>
+    <div class="quiz-item">
+      <p><strong>2. Sobrou óleo de fritura na panela. Onde descartar?</strong></p>
+      <button onclick="alert('❌ Nunca jogue na pia! Isso contamina a água da Represa Billings.')">Na pia da cozinha</button>
+      <button onclick="alert('✅ Isso mesmo! Guarde em garrafa PET e leve a um ponto de coleta.')">Em garrafa PET para coleta</button>
+    </div>
+  </section>
 
-<section>
+  <section>
+    <h2>ODS Relacionados</h2>
+    <div class="ods">
+      <span>ODS 8 - Trabalho Decente e Crescimento Econômico</span>
+      <span>ODS 12 - Consumo e Produção Responsáveis</span>
+    </div>
+  </section>
 
-<h2>Principais Problemas Identificados</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>🗑️ Descarte Irregular</h3>
-<p>Lixo acumulado em áreas próximas à represa e em vias públicas.</p>
-</div>
-
-<div class="card">
-<h3>🐟 Impacto na Pesca</h3>
-<p>Prejuízos à renda e à alimentação de quem depende da pesca artesanal.</p>
-</div>
-
-<div class="card">
-<h3>📢 Falta de Informação</h3>
-<p>Dificuldade de acesso a orientações práticas sobre reciclagem.</p>
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Como Separar o Lixo</h2>
-
-<ul>
-<li>♻️ Recicláveis: papel, plástico, metal e vidro.</li>
-<li>🍎 Orgânicos: restos de alimentos.</li>
-<li>🚫 Rejeitos: papel higiênico, fraldas e materiais não recicláveis.</li>
-</ul>
-
-</section>
-
-<section>
-
-<h2>Dicas para Preservar a Billings</h2>
-
-<ul>
-<li>Não jogar resíduos na rua.</li>
-<li>Respeitar os horários da coleta.</li>
-<li>Utilizar Ecopontos.</li>
-<li>Participar de ações de limpeza comunitária.</li>
-<li>Estimular a reciclagem dentro de casa.</li>
-</ul>
-
-</section>
-
-<section class="quiz">
-
-<h2>Quiz Ambiental</h2>
-
-<p><strong>Garrafa PET pode ser reciclada?</strong></p>
-
-<br>
-
-<button onclick="alert('✅ Correto! A garrafa PET é reciclável.')">
-Sim
-</button>
-
-<button onclick="alert('❌ Incorreto. A garrafa PET pode ser reciclada.')">
-Não
-</button>
-
-</section>
-
-<section>
-
-<h2>ODS Relacionados</h2>
-
-<div class="ods">
-<span>ODS 8 - Trabalho Decente e Crescimento Econômico</span>
-<span>ODS 12 - Consumo e Produção Responsáveis</span>
-</div>
-
-</section>
-
-<footer>
-
-<p>
-Projeto de Extensão • Curso ADS • UFBRA
-</p>
-
-<p>
-Billings Limpa, Comunidade Forte
-</p>
-
-</footer>
+  <footer>
+    <p>Projeto de Extensão • Curso de Análise e Desenvolvimento de Sistemas • UFBRA</p>
+    <p>Billings Limpa, Comunidade Forte — São Bernardo do Campo/SP</p>
+  </footer>
 
 </body>
 </html>
